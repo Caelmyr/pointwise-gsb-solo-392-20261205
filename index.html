@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReedCut</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div><h1>ReedCut</h1><p>Short-time spectrum repair for mono recordings.</p></div>
+      <div class="sources">
+        <button id="demo" type="button">Load teaching whistle</button>
+        <label class="upload">Open WAV<input id="file" type="file" accept=".wav,audio/wav"></label>
+      </div>
+    </header>
+    <div class="bench">
+      <section class="panel spectrum" aria-labelledby="spectrum-title">
+        <header class="section-heading"><h2 id="spectrum-title">Source spectrum</h2><p id="source">Waiting for audio</p></header>
+        <div class="plot">
+          <div class="y-scale" id="frequency-ticks" aria-hidden="true"></div>
+          <canvas id="canvas" role="img" aria-label="Source spectrogram in seconds and hertz"></canvas>
+          <div class="x-scale" id="time-ticks" aria-hidden="true"></div>
+        </div>
+        <audio id="audio" controls aria-label="Audition selected signal"></audio>
+        <div class="auditions" role="group" aria-label="Audition">
+          <button id="original" type="button">Original</button>
+          <button id="repaired" type="button">Repair</button>
+          <button id="difference" type="button">Difference</button>
+        </div>
+      </section>
+      <section class="panel settings" aria-labelledby="region-title">
+        <header class="section-heading"><h2 id="region-title">Attenuation region</h2></header>
+        <form id="regions">
+          <label>Start (s)<input id="start" type="number" min="0" step="any" required></label>
+          <label>End (s)<input id="end" type="number" min="0" step="any" required></label>
+          <label>Low (Hz)<input id="low" type="number" min="0" step="any" required></label>
+          <label>High (Hz)<input id="high" type="number" min="0" step="any" required></label>
+          <label class="wide">Remaining level (%)<input id="gain" type="number" min="0" max="100" step="any" required></label>
+          <button id="render" type="submit" class="wide">Render repair</button>
+        </form>
+        <button id="download" type="button">Download WAV</button>
+        <p id="status" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="src/app.mjs"></script>
+</body>
+</html>
