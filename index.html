@@ -44,7 +44,97 @@
         <p id="status" role="status"></p>
       </section>
     </div>
+
+    <section class="panel reedcut" aria-labelledby="rc-title">
+      <header class="section-heading rc-heading">
+        <div>
+          <h2 id="rc-title">Clipping restoration · 削顶恢复（ReedCut 两稿）</h2>
+          <p id="rc-source">Load the ReedCut teaching clip or open a mono 16-bit WAV. One source feeds two independent drafts.</p>
+        </div>
+        <div class="sources">
+          <button id="rc-demo" type="button">Load ReedCut teaching (8 kHz · 1 s)</button>
+          <label class="upload">Open clipped WAV<input id="rc-file" type="file" accept=".wav,audio/wav"></label>
+          <button id="rc-save-project" type="button">Save params project</button>
+          <label class="upload">Open project<input id="rc-project-file" type="file" accept=".json,application/json"></label>
+        </div>
+      </header>
+
+      <div class="rc-layout">
+        <div class="rc-params">
+          <fieldset>
+            <legend>Check window, flat codes &amp; protection · 检查窗 / 平码 / 保护段（帧号）</legend>
+            <div class="rc-grid">
+              <label>Window start<input id="rc-win-start" type="number" step="1" min="0" required></label>
+              <label>Window end (exclusive)<input id="rc-win-end" type="number" step="1" min="0" required></label>
+              <label>Positive flat code (+)<input id="rc-pos" type="number" step="1" required></label>
+              <label>Negative flat code (−)<input id="rc-neg" type="number" step="1" required></label>
+              <label>Protection start<input id="rc-prot-start" type="number" step="1" min="0" required></label>
+              <label>Protection end (exclusive)<input id="rc-prot-end" type="number" step="1" min="0" required></label>
+            </div>
+            <button id="rc-detect" type="button">Scan flat runs</button>
+            <div id="rc-detect-summary" class="rc-detect" aria-live="polite">No scan yet.</div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Draft 1 · same-phase period reference · 周期参照稿</legend>
+            <div class="rc-grid">
+              <label>Reference start frame<input id="rc-ref-start" type="number" step="1" min="0" required></label>
+              <label>Reference length (frames)<input id="rc-ref-length" type="number" step="1" min="1" required></label>
+              <label>Period samples<input id="rc-ref-period" type="number" step="1" min="1" required></label>
+              <label>Phase offset (samples)<input id="rc-ref-phase" type="number" step="1" required></label>
+            </div>
+            <button id="rc-gen-ref" type="button" class="wide rc-gen">Build draft 1 — period reference</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Draft 2 · stable-component fit · 分量拟合稿</legend>
+            <label class="rc-freqs">Component frequencies in Hz (comma separated)
+              <input id="rc-freqs" type="text" inputmode="decimal" placeholder="500, 875" autocomplete="off">
+            </label>
+            <button id="rc-gen-fit" type="button" class="wide rc-gen">Build draft 2 — sine/cosine fit</button>
+          </fieldset>
+
+          <p id="rc-status" role="status"></p>
+        </div>
+
+        <div class="rc-results">
+          <div class="rc-audition">
+            <audio id="rc-audio" controls aria-label="Audition ReedCut source, drafts and differences"></audio>
+            <div class="auditions" role="group" aria-label="ReedCut audition">
+              <button id="rc-play-original" type="button">Original</button>
+              <button id="rc-play-ref" type="button">Draft 1</button>
+              <button id="rc-play-fit" type="button">Draft 2</button>
+              <button id="rc-play-diff-ref" type="button">Difference 1</button>
+              <button id="rc-play-diff-fit" type="button">Difference 2</button>
+            </div>
+          </div>
+          <div class="rc-cards">
+            <article class="rc-card" id="rc-card-ref">
+              <header>
+                <h3>Draft 1 · period reference</h3>
+                <span class="rc-badge idle" id="rc-badge-ref">not built</span>
+              </header>
+              <div class="rc-card-body" id="rc-body-ref"></div>
+              <footer>
+                <button id="rc-download-ref" type="button" disabled>Download draft 1 WAV</button>
+              </footer>
+            </article>
+            <article class="rc-card" id="rc-card-fit">
+              <header>
+                <h3>Draft 2 · component fit</h3>
+                <span class="rc-badge idle" id="rc-badge-fit">not built</span>
+              </header>
+              <div class="rc-card-body" id="rc-body-fit"></div>
+              <footer>
+                <button id="rc-download-fit" type="button" disabled>Download draft 2 WAV</button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <script type="module" src="src/app.mjs"></script>
+  <script type="module" src="src/reedcut-ui.mjs"></script>
 </body>
 </html>

@@ -1,0 +1,50 @@
+{
+  "name": "reedcut-8k-1s.wav",
+  "description": "ReedCut teaching recording: asymmetric device clipping with two flat codes.",
+  "generatedBy": "scripts/make-reedcut-fixture.mjs",
+  "spec": {
+    "rate": 8000,
+    "samples": 8000,
+    "formula": "round(12500*sin(2*pi*500*t+0.15) + 4500*cos(2*pi*875*t+0.3)), t=n/8000",
+    "clampWindow": {
+      "start": 3200,
+      "end": 4800
+    },
+    "flatCodes": {
+      "positive": 9000,
+      "negative": -8500
+    },
+    "protection": {
+      "start": 3700,
+      "end": 3720
+    },
+    "draftOneReference": {
+      "start": 3008,
+      "length": 64,
+      "period": 64,
+      "phase": 0
+    },
+    "draftTwoFrequencies": [
+      500,
+      875
+    ]
+  },
+  "expected": {
+    "candidateCount": 650,
+    "protectedCandidateCount": 7,
+    "defectCount": 643,
+    "protectedFlatCount": 8,
+    "changedSegmentCount": 173,
+    "reference48Length": 48,
+    "reference48MissingFrameCount": 168,
+    "reference48MissingPhases": [
+      52,
+      53,
+      54,
+      58,
+      59,
+      60,
+      61
+    ]
+  }
+}
