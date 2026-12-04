@@ -24,23 +24,29 @@
           <div class="x-scale" id="time-ticks" aria-hidden="true"></div>
         </div>
         <audio id="audio" controls aria-label="Audition selected signal"></audio>
-        <div class="auditions" role="group" aria-label="Audition">
-          <button id="original" type="button">Original</button>
-          <button id="repaired" type="button">Repair</button>
-          <button id="difference" type="button">Difference</button>
-        </div>
+        <div class="auditions" id="auditions" role="group" aria-label="Audition"></div>
       </section>
       <section class="panel settings" aria-labelledby="region-title">
-        <header class="section-heading"><h2 id="region-title">Attenuation region</h2></header>
+        <header class="section-heading"><h2 id="region-title">Selection region</h2></header>
         <form id="regions">
           <label>Start (s)<input id="start" type="number" min="0" step="any" required></label>
           <label>End (s)<input id="end" type="number" min="0" step="any" required></label>
           <label>Low (Hz)<input id="low" type="number" min="0" step="any" required></label>
           <label>High (Hz)<input id="high" type="number" min="0" step="any" required></label>
+          <label class="wide">Fade each end (s)<input id="fade" type="number" min="0" step="any" required></label>
           <label class="wide">Remaining level (%)<input id="gain" type="number" min="0" max="100" step="any" required></label>
-          <button id="render" type="submit" class="wide">Render repair</button>
+          <button id="render" type="button" class="wide">Render rectangular attenuation</button>
+          <button id="remove" type="button" class="wide">Render band removal</button>
         </form>
-        <button id="download" type="button">Download WAV</button>
+        <form id="shifts">
+          <label>Shift (Hz)<input id="shift" type="number" step="any" required></label>
+          <label>Occupancy limit (RMS)<input id="limit" type="number" min="0" step="any" required></label>
+          <button id="shiftbtn" type="submit" class="wide">Render band shift</button>
+        </form>
+        <div class="downloads">
+          <button id="download" type="button">Download current draft WAV</button>
+          <button id="record" type="button">Download shift record</button>
+        </div>
         <p id="status" role="status"></p>
       </section>
     </div>

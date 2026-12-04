@@ -5,9 +5,11 @@ export function createEditor() {
   return {
     setSource(id) { source=id; output=null; return ++revision; },
     begin() { output=null; return ++revision; },
-    publish(id,version,result) {
+    // Each accepted render replaces the whole snapshot, so stale drafts from
+    // an older region, shift, fade or source can never survive as "current".
+    publish(id,version,snapshot) {
       if (!id || id!==source || version!==revision) return false;
-      output=result;
+      output=snapshot;
       return true;
     },
     get() { return output; },
