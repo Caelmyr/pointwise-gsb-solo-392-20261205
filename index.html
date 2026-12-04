@@ -23,24 +23,63 @@
           <canvas id="canvas" role="img" aria-label="Source spectrogram in seconds and hertz"></canvas>
           <div class="x-scale" id="time-ticks" aria-hidden="true"></div>
         </div>
+        <p class="hint" id="plot-hint">Click the spectrum to place the next whistle anchor; shift-click or the buttons below remove one.</p>
+        <div class="legend" aria-hidden="true"><span class="rect">rectangle</span><span class="band">sweep band</span><span class="kept">bins yielded to the kept band</span></div>
         <audio id="audio" controls aria-label="Audition selected signal"></audio>
         <div class="auditions" role="group" aria-label="Audition">
           <button id="original" type="button">Original</button>
-          <button id="repaired" type="button">Repair</button>
-          <button id="difference" type="button">Difference</button>
+          <button id="rect-audio" type="button">Rectangle repair</button>
+          <button id="line-audio" type="button">Sweep repair</button>
+          <button id="rect-diff" type="button">Rectangle removed</button>
+          <button id="line-diff" type="button">Sweep removed</button>
         </div>
       </section>
       <section class="panel settings" aria-labelledby="region-title">
-        <header class="section-heading"><h2 id="region-title">Attenuation region</h2></header>
+        <header class="section-heading"><h2 id="region-title">Rectangle</h2></header>
         <form id="regions">
           <label>Start (s)<input id="start" type="number" min="0" step="any" required></label>
           <label>End (s)<input id="end" type="number" min="0" step="any" required></label>
           <label>Low (Hz)<input id="low" type="number" min="0" step="any" required></label>
           <label>High (Hz)<input id="high" type="number" min="0" step="any" required></label>
           <label class="wide">Remaining level (%)<input id="gain" type="number" min="0" max="100" step="any" required></label>
-          <button id="render" type="submit" class="wide">Render repair</button>
+          <button id="render" type="submit" class="wide">Render rectangle repair</button>
         </form>
-        <button id="download" type="button">Download WAV</button>
+        <hr>
+        <header class="section-heading"><h2 id="line-title">Sweep line</h2></header>
+        <form id="line">
+          <label>Half-width (Hz)<input id="half-width" type="number" min="0" step="any" required></label>
+          <label>Remaining level (%)<input id="line-gain" type="number" min="0" max="100" step="any" required></label>
+          <div class="wide anchors">
+            <div class="anchor-heading"><span>Anchors: first is the start, last is the end</span>
+              <button id="anchor-add" type="button">Add anchor</button></div>
+            <div id="anchor-list"></div>
+          </div>
+          <label class="wide check"><input id="keep-on" type="checkbox"> Protect a frequency band</label>
+          <button id="keep-draw" type="button" class="wide">Draw the keep box on the spectrum</button>
+          <label>Keep start (s)<input id="keep-start" type="number" min="0" step="any"></label>
+          <label>Keep end (s)<input id="keep-end" type="number" min="0" step="any"></label>
+          <label>Keep low (Hz)<input id="keep-low" type="number" min="0" step="any"></label>
+          <label>Keep high (Hz)<input id="keep-high" type="number" min="0" step="any"></label>
+          <button id="render-line" type="submit" class="wide">Render sweep repair</button>
+          <button id="render-both" type="button" class="wide">Render both versions</button>
+        </form>
+        <hr>
+        <header class="section-heading"><h2>Measurements</h2></header>
+        <form id="checks" class="checks">
+          <label>First window start (s)<input id="check-a-start" type="number" min="0" step="any" required></label>
+          <label>First window end (s)<input id="check-a-end" type="number" min="0" step="any" required></label>
+          <label>Reference (Hz)<input id="check-tone" type="number" min="1" step="any" required></label>
+          <label>Tail window start (s)<input id="check-b-start" type="number" min="0" step="any" required></label>
+          <label>Tail window end (s)<input id="check-b-end" type="number" min="0" step="any" required></label>
+        </form>
+        <div id="measurements" class="readout" aria-live="polite"></div>
+        <div class="downloads">
+          <button id="download-rect" type="button">Download rectangle WAV</button>
+          <button id="download-line" type="button">Download sweep WAV</button>
+          <button id="download-rect-diff" type="button">Download rectangle removed WAV</button>
+          <button id="download-line-diff" type="button">Download sweep removed WAV</button>
+          <button id="download-record" type="button">Download record JSON</button>
+        </div>
         <p id="status" role="status"></p>
       </section>
     </div>

@@ -14,12 +14,12 @@ button[aria-pressed='true'],#render { color:#26190f; background:var(--gold); bor
 .upload { position:relative; }
 .upload input { position:absolute; margin:0; padding:0; inset:0; opacity:0; width:100%; height:100%; overflow:hidden; cursor:pointer; }
 :focus-visible,.upload:focus-within { outline:2px solid var(--gold); outline-offset:3px; }
-.bench { display:grid; grid-template-columns:minmax(0,1fr) minmax(230px,286px); gap:13px; margin-top:15px; }
+.bench { display:grid; grid-template-columns:minmax(0,1fr) minmax(250px,320px); gap:13px; margin-top:15px; align-items:start; }
 .panel { padding:16px; background:var(--panel); border:1px solid var(--edge); border-radius:5px; }
 .section-heading { min-height:40px; display:flex; justify-content:space-between; align-items:start; gap:10px; }
 .section-heading p { font-size:.82rem; margin:0; text-align:right; }
 .plot { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:1fr auto; column-gap:7px; margin:0 0 13px; }
-#canvas { display:block; width:100%; height:340px; background:#110e0c; border:1px solid #604739; }
+#canvas { display:block; width:100%; height:430px; background:#110e0c; border:1px solid #604739; }
 .y-scale,.x-scale { font-size:.74rem; color:var(--dim); display:flex; justify-content:space-between; }
 .y-scale { flex-direction:column; text-align:right; }
 .x-scale { grid-column:2; padding-top:6px; }
@@ -31,4 +31,39 @@ audio { width:100%; height:42px; }
 #regions input { height:35px; border:1px solid var(--edge); background:#1d1714; color:#f3ebdd; border-radius:3px; width:100%; padding:0 8px; }
 #download { margin-top:18px; }
 #status { color:var(--dim); line-height:1.4; font-size:.88rem; }
-@media (max-width:700px) { .bench { grid-template-columns:1fr; } #canvas { height:280px; } }
+@media (max-width:700px) { .bench { grid-template-columns:1fr; } #canvas { height:300px; } }
+.hint { margin:8px 0 0; color:var(--dim); font-size:.8rem; }
+.legend { display:flex; flex-wrap:wrap; gap:14px; margin:6px 0 0; color:var(--dim); font-size:.76rem; }
+.legend span::before { content:''; display:inline-block; width:9px; height:9px; margin-right:5px; vertical-align:middle; border-radius:2px; }
+.legend .rect::before { background:#ffe0a2; }
+.legend .band::before { background:#78c4ff; }
+.legend .kept::before { background:#96e28e; }
+hr { border:0; border-top:1px solid var(--edge); margin:16px 0; }
+.settings { display:flex; flex-direction:column; }
+.settings .section-heading { min-height:auto; }
+#line { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+#line label { display:grid; gap:5px; font-size:.86rem; color:var(--dim); }
+#line label.check { display:flex; align-items:center; gap:8px; }
+#line input { height:35px; border:1px solid var(--edge); background:#1d1714; color:#f3ebdd; border-radius:3px; width:100%; padding:0 8px; }
+.anchors { display:grid; gap:8px; }
+.anchor-heading { display:flex; justify-content:space-between; align-items:center; color:var(--dim); font-size:.86rem; }
+.anchor-heading button { padding:4px 9px; font-size:.78rem; }
+#anchor-list { display:grid; gap:6px; }
+.anchor-row { display:grid; grid-template-columns:1fr 1fr auto; gap:6px; }
+.anchor-row input { height:31px; }
+.anchor-row button { padding:4px 8px; font-size:.78rem; }
+.check { display:flex; align-items:center; gap:7px; font-size:.86rem; color:var(--dim); grid-column:1/-1; }
+#line .check input { width:16px; height:16px; padding:0; accent-color:var(--gold); }
+.checks { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+.checks label { display:grid; gap:5px; font-size:.82rem; color:var(--dim); }
+.checks input { height:31px; border:1px solid var(--edge); background:#1d1714; color:#f3ebdd; border-radius:3px; width:100%; padding:0 6px; }
+.readout { display:grid; gap:8px; margin-bottom:12px; }
+.readout-card { display:grid; gap:3px; padding:8px 9px; border:1px solid var(--edge); border-radius:4px; background:#231d19; font-size:.79rem; }
+.readout-card strong { font-size:.85rem; }
+.readout-card span { color:var(--dim); }
+.readout-card .pass { color:#9fd99a; }
+.readout-card .fail { color:#f19a87; }
+.downloads { display:grid; gap:7px; margin:12px 0 0; }
+.downloads button { width:100%; }
+.readout-card .stale { color:#8d7f73; font-style:italic; }
+#canvas.drawing { cursor:crosshair; outline:2px dashed var(--gold); outline-offset:2px; }
