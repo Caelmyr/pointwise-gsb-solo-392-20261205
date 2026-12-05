@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReedCut patrol</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div><h1>ReedCut patrol</h1><p>Locate alarms inside a window-analysis budget. The recording is never modified.</p></div>
+      <div class="sources">
+        <button id="demo-a" type="button">Load long patrol fixture</button>
+        <button id="demo-b" type="button">Load close-tone fixture</button>
+        <label class="upload">Open 8 kHz WAV<input id="file" type="file" accept=".wav,audio/wav"></label>
+        <a class="upload link" href="index.html">Repair workbench</a>
+      </div>
+    </header>
+    <div class="bench">
+      <section class="panel spectrum" aria-labelledby="map-title">
+        <header class="section-heading">
+          <h2 id="map-title">Patrol map</h2>
+          <p id="source">Waiting for audio</p>
+        </header>
+        <div class="plot">
+          <div class="y-scale" id="frequency-ticks" aria-hidden="true"></div>
+          <canvas id="canvas" role="img" aria-label="Coarse patrol spectrogram with alarm markers and protected intervals"></canvas>
+          <div class="x-scale" id="time-ticks" aria-hidden="true"></div>
+        </div>
+        <div class="legend" id="legend">
+          <span><i class="swatch fine"></i>verified fine (1024/256)</span>
+          <span><i class="swatch medium"></i>verified medium (512/128)</span>
+          <span><i class="swatch unverified"></i>coarse only, unverified</span>
+          <span><i class="swatch protected"></i>protected interval</span>
+          <span><i class="swatch ignored"></i>ignored blank</span>
+        </div>
+        <div id="finding-list" class="finding-list" role="list" aria-label="Marked anomalies"></div>
+      </section>
+      <section class="panel settings" aria-labelledby="control-title">
+        <header class="section-heading"><h2 id="control-title">Budget and intervals</h2></header>
+        <form id="controls">
+          <label>Analysis budget (windowed FFTs)<input id="budget" type="number" min="1" step="1" value="5500" required></label>
+          <label>Mode
+            <select id="mode">
+              <option value="guarantee">Guarantee protected intervals</option>
+              <option value="full">Full coverage map, finest affordable</option>
+            </select>
+          </label>
+          <label class="wide">Must-cover intervals "start-end s, reason", one per line
+            <textarea id="must-cover" rows="3" placeholder="23.7-28.3, protected 1250 Hz"></textarea>
+          </label>
+          <label class="wide">Ignored blanks "start-end s, reason", one per line
+            <textarea id="ignored" rows="3" placeholder="30-34, documented blank"></textarea>
+          </label>
+          <button id="run" type="submit" class="wide">Run patrol</button>
+        </form>
+        <div id="budget-panel" class="budget-panel" aria-live="polite"></div>
+        <button id="download-report" type="button" disabled>Download conclusion JSON</button>
+        <p id="status" role="status"></p>
+        <p class="note">A marker only becomes a precise anomaly after a verification pass. Coarse-only markers stay labelled <strong>unverified</strong>; their color is not a measurement.</p>
+      </section>
+    </div>
+    <section class="panel evidence-panel" id="evidence-panel" hidden aria-labelledby="evidence-title">
+      <header class="section-heading"><h2 id="evidence-title">Evidence window</h2><p id="evidence-meta"></p></header>
+      <div class="evidence-grid">
+        <div>
+          <canvas id="evidence-canvas" role="img" aria-label="Measured spectrum frame around the marked peak"></canvas>
+          <div class="audio-wrap">
+            <audio id="audio" controls aria-label="Original samples around the anomaly"></audio>
+          </div>
+        </div>
+        <div id="evidence-details" class="evidence-details"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="src/patrol-app.mjs"></script>
+</body>
+</html>
