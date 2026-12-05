@@ -1,0 +1,144 @@
+{
+  "format": "reedcut-seal/v1",
+  "sealedAt": "2026-12-05T09:35:13.600Z",
+  "sourceSha256": "230a5e17f304ff6f00d79dd566428d6424f56a83ac4fc5fecbb381eb00b3526a",
+  "renderedSha256": "d0bcbbdfe855ceb5a8edc29a6bab568fa55a50c048c6d4c7f917eb3b737a1fe1",
+  "sampleCount": 16000,
+  "rate": 8000,
+  "sourceLabel": "two-tone-interview-fixture",
+  "silenceFloorDb": 2.881401103652037,
+  "limits": {
+    "neighborLossDb": 1,
+    "cueRemainingDb": -20,
+    "outsideErrorDb": -120
+  },
+  "chosen": {
+    "windowSize": 512,
+    "hop": 128,
+    "timeMarginMs": 192,
+    "metrics": {
+      "outsideErrorDb": -120,
+      "cueRemainingDb": -23.93540033122094,
+      "neighborLossDb": 0.360080118081474,
+      "seamLeakDb": -9.852021598390605
+    },
+    "layers": [
+      {
+        "label": "master",
+        "time": {
+          "requestedStartSecond": 0.1,
+          "requestedEndSecond": 0.2,
+          "frameFirst": 5,
+          "frameLast": 14,
+          "centerFirstSample": 640,
+          "centerLastSample": 1792,
+          "guardSpanSamples": [
+            576,
+            1855
+          ]
+        },
+        "frequency": {
+          "requestedLowHertz": 100,
+          "requestedHighHertz": 600,
+          "binFirst": 7,
+          "binLast": 38,
+          "actualLowHertz": 109.375,
+          "actualHighHertz": 609.375,
+          "remainingGain": 0.5
+        }
+      },
+      {
+        "label": "cue",
+        "time": {
+          "requestedStartSecond": 0.305,
+          "requestedEndSecond": 0.445,
+          "frameFirst": 18,
+          "frameLast": 29,
+          "centerFirstSample": 2304,
+          "centerLastSample": 3712,
+          "guardSpanSamples": [
+            2240,
+            3775
+          ]
+        },
+        "frequency": {
+          "requestedLowHertz": 1976.5625,
+          "requestedHighHertz": 2023.4375,
+          "binFirst": 127,
+          "binLast": 129,
+          "actualLowHertz": 1984.375,
+          "actualHighHertz": 2031.25,
+          "remainingGain": 0
+        }
+      }
+    ]
+  },
+  "auditRows": [
+    {
+      "windowSize": 512,
+      "mode": "naive",
+      "outsideErrorDb": -120,
+      "cueRemainingDb": -18.810579596644175,
+      "neighborLossDb": 0.21746927327063625,
+      "seamLeakDb": -8.2739403036222,
+      "timeMarginMs": 192,
+      "frequencySpacingHz": 15.625,
+      "compliant": false
+    },
+    {
+      "windowSize": 512,
+      "mode": "guarded",
+      "outsideErrorDb": -120,
+      "cueRemainingDb": -23.93540033122094,
+      "neighborLossDb": 0.360080118081474,
+      "seamLeakDb": -9.852021598390605,
+      "timeMarginMs": 192,
+      "frequencySpacingHz": 15.625,
+      "compliant": true
+    },
+    {
+      "windowSize": 256,
+      "mode": "naive",
+      "outsideErrorDb": -120,
+      "cueRemainingDb": -8.049809358695326,
+      "neighborLossDb": 1.4605487942528306,
+      "seamLeakDb": -1.2329001118737142,
+      "timeMarginMs": 168,
+      "frequencySpacingHz": 31.25,
+      "compliant": false
+    },
+    {
+      "windowSize": 256,
+      "mode": "guarded",
+      "outsideErrorDb": -120,
+      "cueRemainingDb": -8.079934429956507,
+      "neighborLossDb": 1.4600625632224156,
+      "seamLeakDb": -0.4232816268063837,
+      "timeMarginMs": 168,
+      "frequencySpacingHz": 31.25,
+      "compliant": false
+    },
+    {
+      "windowSize": 128,
+      "mode": "naive",
+      "outsideErrorDb": -120,
+      "cueRemainingDb": -6.413958195903052,
+      "neighborLossDb": 4.098137121508646,
+      "seamLeakDb": 2.8409953002941606,
+      "timeMarginMs": 156,
+      "frequencySpacingHz": 62.5,
+      "compliant": false
+    },
+    {
+      "windowSize": 128,
+      "mode": "guarded",
+      "outsideErrorDb": -120,
+      "cueRemainingDb": -6.414416868393452,
+      "neighborLossDb": 4.098898302452843,
+      "seamLeakDb": 2.2484909164065234,
+      "timeMarginMs": 156,
+      "frequencySpacingHz": 62.5,
+      "compliant": false
+    }
+  ]
+}

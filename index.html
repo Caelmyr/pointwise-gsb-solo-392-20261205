@@ -9,9 +9,10 @@
 <body>
   <main>
     <header class="masthead">
-      <div><h1>ReedCut</h1><p>Short-time spectrum repair for mono recordings.</p></div>
+      <div><h1>ReedCut</h1><p>Two-layer time/frequency repair with sealed, hash-bound exports.</p></div>
       <div class="sources">
         <button id="demo" type="button">Load teaching whistle</button>
+        <button id="fixture" type="button">Build two-tone interview fixture</button>
         <label class="upload">Open WAV<input id="file" type="file" accept=".wav,audio/wav"></label>
       </div>
     </header>
@@ -31,17 +32,41 @@
         </div>
       </section>
       <section class="panel settings" aria-labelledby="region-title">
-        <header class="section-heading"><h2 id="region-title">Attenuation region</h2></header>
+        <header class="section-heading"><h2 id="region-title">Two-layer masks</h2></header>
+
+        <h3 class="layer-title">Layer 1 · master repair</h3>
         <form id="regions">
           <label>Start (s)<input id="start" type="number" min="0" step="any" required></label>
           <label>End (s)<input id="end" type="number" min="0" step="any" required></label>
           <label>Low (Hz)<input id="low" type="number" min="0" step="any" required></label>
           <label>High (Hz)<input id="high" type="number" min="0" step="any" required></label>
           <label class="wide">Remaining level (%)<input id="gain" type="number" min="0" max="100" step="any" required></label>
-          <button id="render" type="submit" class="wide">Render repair</button>
         </form>
-        <button id="download" type="button">Download WAV</button>
+
+        <h3 class="layer-title">Layer 2 · external cue erasure</h3>
+        <form id="regions-two">
+          <label>Start (s)<input id="start2" type="number" min="0" step="any" required></label>
+          <label>End (s)<input id="end2" type="number" min="0" step="any" required></label>
+          <label>Low (Hz)<input id="low2" type="number" min="0" step="any" required></label>
+          <label>High (Hz)<input id="high2" type="number" min="0" step="any" required></label>
+          <label class="wide">Remaining level (%)<input id="gain2" type="number" min="0" max="100" step="any" required></label>
+        </form>
+
+        <h3 class="layer-title">Export guarantees</h3>
+        <form id="guarantees">
+          <label>Allowed neighbor loss (dB)<input id="neighbor-limit" type="number" step="any" value="1"></label>
+          <label>Cue floor (dB)<input id="cue-limit" type="number" step="any" value="-20"></label>
+          <label>Outside error floor (dB)<input id="outside-limit" type="number" step="any" value="-120"></label>
+        </form>
+
+        <button id="audit" type="button" class="wide action">Audit windows &amp; plan margins</button>
+        <button id="render" type="button" class="wide">Render repair</button>
+        <div class="downloads">
+          <button id="download" type="button" disabled>Download WAV</button>
+          <button id="seal" type="button" disabled>Download seal manifest</button>
+        </div>
         <p id="status" role="status"></p>
+        <div id="audit-report" class="audit-report" aria-live="polite"></div>
       </section>
     </div>
   </main>
