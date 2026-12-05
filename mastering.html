@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReedCut Mastering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div><h1>ReedCut Master</h1><p>Combine signed repairs by their real time-frequency footprint.</p></div>
+      <div class="sources">
+        <button id="demo" type="button">Load teaching whistle</button>
+        <label class="upload">Open WAV<input id="file" type="file" accept=".wav,audio/wav"></label>
+        <a class="upload" href="index.html">Single-opener workbench</a>
+      </div>
+    </header>
+
+    <div class="bench master-bench">
+      <section class="panel spectrum" aria-labelledby="spectrum-title">
+        <header class="section-heading">
+          <h2 id="spectrum-title">Master verdict</h2>
+          <p id="source">Waiting for audio</p>
+        </header>
+        <div class="plot">
+          <div class="y-scale" id="frequency-ticks" aria-hidden="true"></div>
+          <canvas id="canvas" role="img" aria-label="Source spectrogram with revision footprints"></canvas>
+          <div class="x-scale" id="time-ticks" aria-hidden="true"></div>
+        </div>
+
+        <fieldset class="policy" aria-labelledby="policy-title">
+          <legend id="policy-title">Combine policy</legend>
+          <label><input type="radio" name="policy" value="coverage"> Keep more repaired content (compose shared cells)</label>
+          <label><input type="radio" name="policy" value="protection"> Minimize near-edge surprises (conflicts block for rework)</label>
+        </fieldset>
+
+        <div id="verdict" class="verdict" role="status"></div>
+
+        <div class="auditions" role="group" aria-label="Audition master">
+          <button id="original" type="button" disabled>Original tape</button>
+          <button id="repaired" type="button" disabled>Combined master</button>
+          <button id="difference" type="button" disabled>Difference</button>
+          <button id="download" type="button" disabled>Download master WAV</button>
+        </div>
+        <audio id="audio" controls aria-label="Audition selected signal"></audio>
+
+        <div class="audit">
+          <h3>Protected-frame audit</h3>
+          <div id="protected-audit">No master rendered yet.</div>
+          <h3>Near-edge window overlap</h3>
+          <div id="edge-audit">No edge data yet.</div>
+        </div>
+      </section>
+
+      <section class="panel settings" aria-labelledby="revisions-title">
+        <header class="section-heading"><h2 id="revisions-title">Signed revisions</h2></header>
+
+        <form id="revision-form">
+          <label>Current operator (withdrawals only affect this person)<input id="operator-name" type="text" placeholder="Avery or Blake"></label>
+          <label>Operator name<input id="author" type="text" required placeholder="Avery"></label>
+          <label>Label<input id="label" type="text" placeholder="lower whistle"></label>
+          <div class="form-grid">
+            <label>Start (s)<input id="start" type="number" min="0" step="any" required></label>
+            <label>End (s)<input id="end" type="number" min="0" step="any" required></label>
+            <label>Low (Hz)<input id="low" type="number" min="0" step="any" required></label>
+            <label>High (Hz)<input id="high" type="number" min="0" step="any" required></label>
+          </div>
+          <label class="wide">Remaining level (%)<input id="gain" type="number" min="0" max="100" step="any" required></label>
+          <button id="submit-revision" type="submit" class="wide">Sign and submit revision</button>
+        </form>
+
+        <div class="presets">
+          <button id="preset-adjacent" type="button">Preset A: adjacent-edge pair (Avery + Blake)</button>
+          <button id="preset-independent" type="button">Preset B: independent control (Avery)</button>
+          <button id="preset-conflict" type="button">Preset C: real conflict (Blake)</button>
+        </div>
+
+        <div id="revision-list" class="revision-list"></div>
+        <div id="pair-list" class="pair-list"></div>
+        <p id="status" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="src/mastering-app.mjs"></script>
+</body>
+</html>

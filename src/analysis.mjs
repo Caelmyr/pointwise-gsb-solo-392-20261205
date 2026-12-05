@@ -18,7 +18,7 @@ export function analyze({rate,pcm},size=WINDOW,hop=HOP) {
     transform(real,imag);
     frames.push({center,start,real,imag});
   }
-  return {rate,length:pcm.length,size,hop,window,frames};
+  return {rate,length:pcm.length,pcm,size,hop,window,frames};
 }
 
 export function frequencyOf(grid, bin) { return bin * grid.rate / grid.size; }
