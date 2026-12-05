@@ -44,7 +44,27 @@
         <p id="status" role="status"></p>
       </section>
     </div>
+    <section class="panel live" aria-labelledby="live-title">
+      <header class="section-heading">
+        <h2 id="live-title">Live audition (streaming repair)</h2>
+        <p>Feeds the loaded mono PCM in unequal blocks, like a sound card callback, and releases playable frames inside a sample deadline.</p>
+      </header>
+      <form id="live-controls" class="live-form">
+        <label>Max wait (samples)<input id="live-deadline" type="number" min="1" step="1" value="256" required></label>
+        <label>Block sizes (samples)<input id="live-chunks" type="text" value="7200,560,1280,400,251,77,130,3" required></label>
+        <label>Whistle residual limit (dB)<input id="live-residual-limit" type="number" step="any" value="-18" required></label>
+        <label>Weak-line limit (dB)<input id="live-line-limit" type="number" step="any" value="0.5" required></label>
+        <label class="wide checkbox"><input id="live-truncate" type="checkbox"> Shorten the final block by 400 samples (tail study)</label>
+        <button id="live-run" type="submit" class="wide">Run live feed</button>
+      </form>
+      <div class="live-actions">
+        <button id="live-play" type="button" disabled>Play stream output</button>
+        <button id="live-download" type="button" disabled>Download stream WAV</button>
+      </div>
+      <pre id="live-report" class="live-report" role="status" aria-live="polite">Load a source, then run a live feed.</pre>
+    </section>
   </main>
   <script type="module" src="src/app.mjs"></script>
+  <script type="module" src="src/live.mjs"></script>
 </body>
 </html>

@@ -32,3 +32,13 @@ audio { width:100%; height:42px; }
 #download { margin-top:18px; }
 #status { color:var(--dim); line-height:1.4; font-size:.88rem; }
 @media (max-width:700px) { .bench { grid-template-columns:1fr; } #canvas { height:280px; } }
+.live { margin-top:13px; }
+.live-form { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:12px; }
+.live-form label { display:grid; gap:5px; font-size:.86rem; color:var(--dim); }
+.live-form input[type='number'],.live-form input[type='text'] { height:35px; border:1px solid var(--edge); background:#1d1714; color:#f3ebdd; border-radius:3px; width:100%; padding:0 8px; }
+.live-form .wide { grid-column:1 / -1; }
+.live-form .checkbox { display:flex; align-items:center; gap:8px; }
+.live-form .checkbox input { width:auto; height:auto; }
+.live-actions { display:flex; gap:8px; margin:14px 0 10px; }
+.live-report { margin:0; padding:12px; background:#1d1714; border:1px solid var(--edge); border-radius:4px; font-size:.8rem; line-height:1.55; color:var(--dim); white-space:pre-wrap; overflow-x:auto; }
+@media (max-width:700px) { .live-form { grid-template-columns:1fr 1fr; } }

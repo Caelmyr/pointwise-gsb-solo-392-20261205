@@ -110,6 +110,7 @@ async function open(load,label,demo=false) {
     marks('time-ticks',[0,.25,.5,.75,1].map(frac=>`${(frac*duration).toFixed(2)} s`));
     message('Source ready. Set the region and render.');
     audition('original');
+    window.reedcutPublishSource?.({...decoded, grid:source.grid});
   } catch(error) {
     if(id!==loading) return;
     read('source').textContent='No audio loaded';

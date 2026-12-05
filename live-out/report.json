@@ -1,0 +1,606 @@
+{
+  "source": "data/teaching-whistle.wav",
+  "rate": 8000,
+  "region": {
+    "start": 0.416,
+    "end": 1.52,
+    "low": 850,
+    "high": 1500,
+    "gain": 0.08
+  },
+  "protectedLines": [
+    {
+      "frequency": 250,
+      "start": 0.1,
+      "end": 0.4
+    },
+    {
+      "frequency": 625,
+      "start": 0.1,
+      "end": 0.4
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "full-quality",
+      "file": "live-full-quality.wav",
+      "deadlineSamples": 511,
+      "deadlineSeconds": 0.063875,
+      "chunkSizes": [
+        7200,
+        560,
+        1280,
+        400,
+        251,
+        77,
+        130,
+        3,
+        200,
+        64
+      ],
+      "inputSamples": 16000,
+      "outputSamples": 16000,
+      "lastChunkSamples": 5835,
+      "report": {
+        "inputSamples": 16000,
+        "outputSamples": 16000,
+        "framesProcessed": 126,
+        "zeroPadSamples": 256,
+        "deadline": 511,
+        "algorithmicWaitSamples": 511,
+        "algorithmicWaitSeconds": 0.063875,
+        "tailWaitSamples": 511,
+        "tailWaitSeconds": 0.063875,
+        "partialSamples": 0,
+        "bypassRanges": [],
+        "unappliedMaskSamples": 0,
+        "unappliedMaskSeconds": 0,
+        "pushes": [
+          {
+            "chunkSamples": 7200,
+            "received": 7200,
+            "releasedSamples": 6689,
+            "buffered": 511
+          },
+          {
+            "chunkSamples": 560,
+            "received": 7760,
+            "releasedSamples": 560,
+            "buffered": 511
+          },
+          {
+            "chunkSamples": 1280,
+            "received": 9040,
+            "releasedSamples": 1280,
+            "buffered": 511
+          },
+          {
+            "chunkSamples": 400,
+            "received": 9440,
+            "releasedSamples": 400,
+            "buffered": 511
+          },
+          {
+            "chunkSamples": 251,
+            "received": 9691,
+            "releasedSamples": 251,
+            "buffered": 511
+          },
+          {
+            "chunkSamples": 77,
+            "received": 9768,
+            "releasedSamples": 77,
+            "buffered": 511
+          },
+          {
+            "chunkSamples": 130,
+            "received": 9898,
+            "releasedSamples": 130,
+            "buffered": 511
+          },
+          {
+            "chunkSamples": 3,
+            "received": 9901,
+            "releasedSamples": 3,
+            "buffered": 511
+          },
+          {
+            "chunkSamples": 200,
+            "received": 10101,
+            "releasedSamples": 200,
+            "buffered": 511
+          },
+          {
+            "chunkSamples": 64,
+            "received": 10165,
+            "releasedSamples": 64,
+            "buffered": 511
+          },
+          {
+            "chunkSamples": 5835,
+            "received": 16000,
+            "releasedSamples": 5835,
+            "buffered": 511
+          }
+        ]
+      },
+      "totalBypassedSamples": 0,
+      "measurement": {
+        "residualDb": -21.790851382482984,
+        "residualLimitDb": -20,
+        "residualPass": true,
+        "protectedLines": [
+          {
+            "db": 5.8140598625437947e-8,
+            "frequency": 250,
+            "start": 0.1,
+            "end": 0.4,
+            "measurable": true
+          },
+          {
+            "db": 5.845934609882355e-7,
+            "frequency": 625,
+            "start": 0.1,
+            "end": 0.4,
+            "measurable": true
+          }
+        ],
+        "lineLimitDb": 0.00001,
+        "linesPass": true,
+        "inBandLine1250DeltaDb": -21.938200047551316,
+        "clicks": 0,
+        "maxJump": 0.14092618936685317,
+        "clickThreshold": 0.3133544921875,
+        "jumpsPass": true
+      },
+      "roundTrip": {
+        "rateOk": true,
+        "samplesOk": true,
+        "firstSamples": [
+          0,
+          0.0975341796875,
+          0.174530029296875,
+          0.215240478515625
+        ]
+      }
+    },
+    {
+      "label": "tight-256",
+      "file": "live-tight-256.wav",
+      "deadlineSamples": 256,
+      "deadlineSeconds": 0.032,
+      "chunkSizes": [
+        7200,
+        560,
+        1280,
+        400,
+        251,
+        77,
+        130,
+        3,
+        200,
+        64
+      ],
+      "inputSamples": 16000,
+      "outputSamples": 16000,
+      "lastChunkSamples": 5835,
+      "report": {
+        "inputSamples": 16000,
+        "outputSamples": 16000,
+        "framesProcessed": 126,
+        "zeroPadSamples": 256,
+        "deadline": 256,
+        "algorithmicWaitSamples": 256,
+        "algorithmicWaitSeconds": 0.032,
+        "tailWaitSamples": 256,
+        "tailWaitSeconds": 0.032,
+        "partialSamples": 1621,
+        "bypassRanges": [],
+        "unappliedMaskSamples": 0,
+        "unappliedMaskSeconds": 0,
+        "pushes": [
+          {
+            "chunkSamples": 7200,
+            "received": 7200,
+            "releasedSamples": 6944,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 560,
+            "received": 7760,
+            "releasedSamples": 560,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 1280,
+            "received": 9040,
+            "releasedSamples": 1280,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 400,
+            "received": 9440,
+            "releasedSamples": 400,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 251,
+            "received": 9691,
+            "releasedSamples": 251,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 77,
+            "received": 9768,
+            "releasedSamples": 77,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 130,
+            "received": 9898,
+            "releasedSamples": 130,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 3,
+            "received": 9901,
+            "releasedSamples": 3,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 200,
+            "received": 10101,
+            "releasedSamples": 200,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 64,
+            "received": 10165,
+            "releasedSamples": 64,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 5835,
+            "received": 16000,
+            "releasedSamples": 5835,
+            "buffered": 256
+          }
+        ]
+      },
+      "totalBypassedSamples": 0,
+      "measurement": {
+        "residualDb": -21.790854427703763,
+        "residualLimitDb": -18,
+        "residualPass": true,
+        "protectedLines": [
+          {
+            "db": 5.8140598625437947e-8,
+            "frequency": 250,
+            "start": 0.1,
+            "end": 0.4,
+            "measurable": true
+          },
+          {
+            "db": 5.845934609882355e-7,
+            "frequency": 625,
+            "start": 0.1,
+            "end": 0.4,
+            "measurable": true
+          }
+        ],
+        "lineLimitDb": 0.5,
+        "linesPass": true,
+        "inBandLine1250DeltaDb": -21.938194732326192,
+        "clicks": 0,
+        "maxJump": 0.14092618936685317,
+        "clickThreshold": 0.3133544921875,
+        "jumpsPass": true
+      },
+      "roundTrip": {
+        "rateOk": true,
+        "samplesOk": true,
+        "firstSamples": [
+          0,
+          0.0975341796875,
+          0.174530029296875,
+          0.215240478515625
+        ]
+      }
+    },
+    {
+      "label": "extreme-96",
+      "file": "live-extreme-96.wav",
+      "deadlineSamples": 96,
+      "deadlineSeconds": 0.012,
+      "chunkSizes": [
+        7200,
+        560,
+        1280,
+        400,
+        251,
+        77,
+        130,
+        3,
+        200,
+        64
+      ],
+      "inputSamples": 16000,
+      "outputSamples": 16000,
+      "lastChunkSamples": 5835,
+      "report": {
+        "inputSamples": 16000,
+        "outputSamples": 16000,
+        "framesProcessed": 126,
+        "zeroPadSamples": 256,
+        "deadline": 96,
+        "algorithmicWaitSamples": 96,
+        "algorithmicWaitSeconds": 0.012,
+        "tailWaitSamples": 96,
+        "tailWaitSeconds": 0.012,
+        "partialSamples": 2430,
+        "bypassRanges": [
+          {
+            "from": 9343,
+            "to": 9343
+          },
+          {
+            "from": 9983,
+            "to": 10004
+          }
+        ],
+        "unappliedMaskSamples": 0,
+        "unappliedMaskSeconds": 0,
+        "pushes": [
+          {
+            "chunkSamples": 7200,
+            "received": 7200,
+            "releasedSamples": 7104,
+            "buffered": 96
+          },
+          {
+            "chunkSamples": 560,
+            "received": 7760,
+            "releasedSamples": 560,
+            "buffered": 96
+          },
+          {
+            "chunkSamples": 1280,
+            "received": 9040,
+            "releasedSamples": 1280,
+            "buffered": 96
+          },
+          {
+            "chunkSamples": 400,
+            "received": 9440,
+            "releasedSamples": 400,
+            "buffered": 96
+          },
+          {
+            "chunkSamples": 251,
+            "received": 9691,
+            "releasedSamples": 251,
+            "buffered": 96
+          },
+          {
+            "chunkSamples": 77,
+            "received": 9768,
+            "releasedSamples": 77,
+            "buffered": 96
+          },
+          {
+            "chunkSamples": 130,
+            "received": 9898,
+            "releasedSamples": 130,
+            "buffered": 96
+          },
+          {
+            "chunkSamples": 3,
+            "received": 9901,
+            "releasedSamples": 3,
+            "buffered": 96
+          },
+          {
+            "chunkSamples": 200,
+            "received": 10101,
+            "releasedSamples": 200,
+            "buffered": 96
+          },
+          {
+            "chunkSamples": 64,
+            "received": 10165,
+            "releasedSamples": 64,
+            "buffered": 96
+          },
+          {
+            "chunkSamples": 5835,
+            "received": 16000,
+            "releasedSamples": 5835,
+            "buffered": 96
+          }
+        ]
+      },
+      "totalBypassedSamples": 23,
+      "measurement": {
+        "residualDb": -20.22892362690329,
+        "residualLimitDb": -6,
+        "residualPass": true,
+        "protectedLines": [
+          {
+            "db": 5.8140598625437947e-8,
+            "frequency": 250,
+            "start": 0.1,
+            "end": 0.4,
+            "measurable": true
+          },
+          {
+            "db": 5.845934609882355e-7,
+            "frequency": 625,
+            "start": 0.1,
+            "end": 0.4,
+            "measurable": true
+          }
+        ],
+        "lineLimitDb": 0.5,
+        "linesPass": true,
+        "inBandLine1250DeltaDb": -21.937202149098173,
+        "clicks": 7,
+        "maxJump": 1.5709704676036815,
+        "clickThreshold": 0.3133544921875,
+        "jumpsPass": false
+      },
+      "roundTrip": {
+        "rateOk": true,
+        "samplesOk": true,
+        "firstSamples": [
+          0,
+          0.0975341796875,
+          0.174530029296875,
+          0.215240478515625
+        ]
+      }
+    },
+    {
+      "label": "truncated",
+      "file": "live-truncated.wav",
+      "deadlineSamples": 256,
+      "deadlineSeconds": 0.032,
+      "chunkSizes": [
+        7200,
+        560,
+        1280,
+        400,
+        251,
+        77,
+        130,
+        3,
+        200,
+        64
+      ],
+      "inputSamples": 11760,
+      "outputSamples": 11760,
+      "lastChunkSamples": 1595,
+      "report": {
+        "inputSamples": 11760,
+        "outputSamples": 11760,
+        "framesProcessed": 93,
+        "zeroPadSamples": 272,
+        "deadline": 256,
+        "algorithmicWaitSamples": 256,
+        "algorithmicWaitSeconds": 0.032,
+        "tailWaitSamples": 256,
+        "tailWaitSeconds": 0.032,
+        "partialSamples": 1733,
+        "bypassRanges": [],
+        "unappliedMaskSamples": 400,
+        "unappliedMaskSeconds": 0.05,
+        "pushes": [
+          {
+            "chunkSamples": 7200,
+            "received": 7200,
+            "releasedSamples": 6944,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 560,
+            "received": 7760,
+            "releasedSamples": 560,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 1280,
+            "received": 9040,
+            "releasedSamples": 1280,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 400,
+            "received": 9440,
+            "releasedSamples": 400,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 251,
+            "received": 9691,
+            "releasedSamples": 251,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 77,
+            "received": 9768,
+            "releasedSamples": 77,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 130,
+            "received": 9898,
+            "releasedSamples": 130,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 3,
+            "received": 9901,
+            "releasedSamples": 3,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 200,
+            "received": 10101,
+            "releasedSamples": 200,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 64,
+            "received": 10165,
+            "releasedSamples": 64,
+            "buffered": 256
+          },
+          {
+            "chunkSamples": 1595,
+            "received": 11760,
+            "releasedSamples": 1595,
+            "buffered": 256
+          }
+        ]
+      },
+      "totalBypassedSamples": 0,
+      "measurement": {
+        "residualDb": -21.884510823083225,
+        "residualLimitDb": -18,
+        "residualPass": true,
+        "protectedLines": [
+          {
+            "db": 5.8140598625437947e-8,
+            "frequency": 250,
+            "start": 0.1,
+            "end": 0.4,
+            "measurable": true
+          },
+          {
+            "db": 5.845934609882355e-7,
+            "frequency": 625,
+            "start": 0.1,
+            "end": 0.4,
+            "measurable": true
+          }
+        ],
+        "lineLimitDb": 0.5,
+        "linesPass": true,
+        "inBandLine1250DeltaDb": -21.938194732326192,
+        "clicks": 0,
+        "maxJump": 0.16016410433897732,
+        "clickThreshold": 0.39013671875,
+        "jumpsPass": true
+      },
+      "roundTrip": {
+        "rateOk": true,
+        "samplesOk": true,
+        "firstSamples": [
+          0,
+          0.0975341796875,
+          0.174530029296875,
+          0.215240478515625
+        ]
+      }
+    }
+  ]
+}
